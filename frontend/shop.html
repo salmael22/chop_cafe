@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍️ Boutique - Café Shop</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; }
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 0; box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        .navbar-brand { font-size: 1.5rem; font-weight: 700; color: white !important; }
+        .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; padding: 0.5rem 1rem !important; }
+        .nav-link:hover { color: white !important; }
+        .cart-badge { position: absolute; top: -8px; right: -8px; background: #ff4757; color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+        .filter-bar { background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 2px 15px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .search-box { position: relative; }
+        .search-box input { padding: 0.75rem 1rem 0.75rem 3rem; border: 2px solid #e0e0e0; border-radius: 50px; width: 100%; }
+        .search-box i { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: #999; }
+        .category-filter { display: flex; gap: 10px; flex-wrap: wrap; }
+        .category-btn { padding: 0.5rem 1.5rem; border: 2px solid #e0e0e0; background: white; border-radius: 50px; cursor: pointer; transition: all 0.3s; font-weight: 500; }
+        .category-btn:hover, .category-btn.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-color: #667eea; }
+        .product-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; height: 100%; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+        .product-image { width: 100%; height: 200px; object-fit: cover; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+        .product-icon { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 5rem; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+        .product-body { padding: 1.5rem; }
+        .product-category { display: inline-block; padding: 0.25rem 0.75rem; background: #667eea; color: white; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .product-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .product-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .stars { color: #ffc107; font-size: 1rem; }
+        .rating-count { color: #666; font-size: 0.85rem; }
+        .product-ingredients { color: #666; font-size: 0.85rem; margin-bottom: 1rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-size: 1.5rem; font-weight: 700; color: #2ecc71; }
+        .btn-add-cart { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-add-cart:hover { transform: scale(1.05); }
+        .btn-view-reviews { background: transparent; border: 2px solid #667eea; color: #667eea; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-size: 0.85rem; margin-top: 0.5rem; width: 100%; }
+        .btn-view-reviews:hover { background: #667eea; color: white; }
+        .stock-badge { position: absolute; top: 10px; left: 10px; background: #ff4757; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .toast-notification { position: fixed; top: 80px; right: 20px; background: white; padding: 1rem 1.5rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); display: none; z-index: 9999; animation: slideIn 0.3s; }
+        @keyframes slideIn { from { transform: translateX(400px); } to { transform: translateX(0); } }
+        
+        /* Modal Reviews */
+        .review-modal-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; }
+        .add-review-form { padding: 1.5rem; background: #f8f9fa; border-radius: 15px; margin-bottom: 1rem; }
+        .star-rating-input { display: flex; gap: 0.5rem; font-size: 2.5rem; justify-content: center; margin: 1rem 0; }
+        .star-rating-input i { color: #e0e0e0; cursor: pointer; transition: all 0.2s; }
+        .star-rating-input i:hover, .star-rating-input i.active { color: #ffc107; transform: scale(1.1); }
+        .review-item { border-bottom: 1px solid #e0e0e0; padding: 1rem 0; }
+        .review-item:last-child { border-bottom: none; }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .reviewer-name { font-weight: 700; color: #333; }
+        .review-date { color: #999; font-size: 0.85rem; }
+        .review-stars { color: #ffc107; margin-bottom: 0.5rem; }
+        .review-comment { color: #666; line-height: 1.6; }
+        .reviews-list { max-height: 400px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="client-dashboard.html"><i class="fas fa-coffee"></i> Café Shop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="client-dashboard.html"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html"><i class="fas fa-shopping-bag"></i> Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="combos-client.html"><i class="fas fa-gift"></i> Combos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="my-orders.html"><i class="fas fa-receipt"></i> Commandes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="my-profile.html"><i class="fas fa-user"></i> Profil</a></li>
+                    <li class="nav-item position-relative ms-2">
+                        <a class="nav-link" href="my-cart.html">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="filter-bar">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Rechercher un produit..." onkeyup="searchProducts()">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="category-filter">
+                        <button class="category-btn active" onclick="filterCategory('all')">Tous</button>
+                        <button class="category-btn" onclick="filterCategory('Café')">☕ Cafés</button>
+                        <button class="category-btn" onclick="filterCategory('Mojito')">🍹 Mojitos</button>
+                        <button class="category-btn" onclick="filterCategory('Jus')">🧃 Jus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="productsGrid">
+            <div class="col-12 text-center"><div class="spinner-border text-primary"></div></div>
+        </div>
+    </div>
+
+    <!-- Modal Avis -->
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="review-modal-header">
+                    <h5 class="modal-title"><i class="fas fa-star"></i> Avis - <span id="itemNameModal"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="add-review-form">
+                        <h6 class="text-center mb-3"><i class="fas fa-comment"></i> Donnez votre avis</h6>
+                        <div class="star-rating-input" id="starRatingInput">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <textarea class="form-control mb-3" id="reviewComment" rows="4" placeholder="Partagez votre expérience..."></textarea>
+                        <button class="btn btn-primary w-100" onclick="submitReview()">
+                            <i class="fas fa-paper-plane"></i> Publier mon avis
+                        </button>
+                        <div class="text-center mt-2">
+                            <small class="text-muted"><i class="fas fa-info-circle"></i> Votre avis sera visible après modération</small>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="reviews-list" id="reviewsList">
+                        <div class="text-center"><div class="spinner-border text-primary"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-notification" id="toast">
+        <i class="fas fa-check-circle text-success me-2"></i>
+        <span id="toastMessage">Action réussie !</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let allProducts = [];
+        let currentCategory = 'all';
+        let currentItemId = null;
+        let currentItemType = 'Product';
+        let selectedRating = 0;
+        let reviewModal;
+
+        const customer = JSON.parse(localStorage.getItem('customer'));
+        if (!customer) window.location.href = 'welcome.html';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            reviewModal = new bootstrap.Modal(document.getElementById('reviewModal'));
+            setupStarRatingInput();
+        });
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                const data = await response.json();
+                if (data.success) {
+                    allProducts = data.products;
+                    displayProducts(allProducts);
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i - 0.5 <= rating) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center"><p>Aucun produit trouvé</p></div>';
+                return;
+            }
+
+            grid.innerHTML = products.map(product => {
+                const icon = product.category === 'Café' ? '☕' : product.category === 'Mojito' ? '🍹' : '🧃';
+                const imageUrl = product.imageUrl ? `http://localhost:5000${product.imageUrl}` : null;
+                const rating = product.rating || 0;
+                const reviewCount = product.reviewCount || 0;
+                
+                return `
+                    <div class="col-md-4 col-lg-3">
+                        <div class="product-card">
+                            <div style="position: relative;">
+                                ${product.stock < 10 ? '<span class="stock-badge">Stock limité</span>' : ''}
+                                ${imageUrl ? 
+                                    `<img src="${imageUrl}" alt="${product.name}" class="product-image">` :
+                                    `<div class="product-icon">${icon}</div>`
+                                }
+                            </div>
+                            <div class="product-body">
+                                <span class="product-category">${product.category}</span>
+                                <h3 class="product-name">${product.name}</h3>
+                                
+                                <div class="product-rating">
+                                    <div class="stars">${generateStars(rating)}</div>
+                                    <span class="rating-count">(${reviewCount})</span>
+                                </div>
+
+                                ${product.ingredients && product.ingredients.length > 0 ? 
+                                    `<p class="product-ingredients"><i class="fas fa-list-ul"></i> ${product.ingredients.join(', ')}</p>` : ''
+                                }
+                                
+                                <div class="product-footer">
+                                    <div class="product-price">${product.price} DH</div>
+                                    <button class="btn-add-cart" onclick='addToCart(${JSON.stringify(product)})'>
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+
+                                <button class="btn-view-reviews" onclick="openReviewModal('${product.id}', '${product.name}', 'Product')">
+                                    <i class="fas fa-star"></i> Avis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                displayProducts(allProducts);
+            } else {
+                const filtered = allProducts.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allProducts.filter(p => 
+                p.name.toLowerCase().includes(query) &&
+                (currentCategory === 'all' || p.category === currentCategory)
+            );
+            displayProducts(filtered);
+        }
+
+        function addToCart(product) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${product.name} ajouté au panier !`);
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+        }
+
+        // === SYSTÈME D'AVIS ===
+        function setupStarRatingInput() {
+            const stars = document.querySelectorAll('#starRatingInput i');
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.dataset.rating);
+                    updateStarsInput(selectedRating);
+                });
+                star.addEventListener('mouseenter', function() {
+                    updateStarsInput(parseInt(this.dataset.rating));
+                });
+            });
+            document.getElementById('starRatingInput').addEventListener('mouseleave', function() {
+                updateStarsInput(selectedRating);
+            });
+        }
+
+        function updateStarsInput(rating) {
+            const stars = document.querySelectorAll('#starRatingInput i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('far');
+                    star.classList.add('fas', 'active');
+                } else {
+                    star.classList.remove('fas', 'active');
+                    star.classList.add('far');
+                }
+            });
+        }
+
+        function openReviewModal(itemId, itemName, itemType) {
+            currentItemId = itemId;
+            currentItemType = itemType;
+            document.getElementById('itemNameModal').textContent = itemName;
+            selectedRating = 0;
+            updateStarsInput(0);
+            document.getElementById('reviewComment').value = '';
+            loadItemReviews(itemId, itemType);
+            reviewModal.show();
+        }
+
+        async function loadItemReviews(itemId, itemType) {
+            try {
+                const response = await fetch(`${API_URL}/reviews/${itemType}/${itemId}`);
+                const data = await response.json();
+
+                const container = document.getElementById('reviewsList');
+
+                if (!data.success || data.reviews.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-star fa-3x mb-3" style="opacity: 0.3;"></i>
+                            <p>Aucun avis pour le moment</p>
+                            <p class="small">Soyez le premier !</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = data.reviews.map(review => {
+                    const date = new Date(review.createdAt);
+                    return `
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer-name">${review.customerName}</span>
+                                <span class="review-date">${date.toLocaleDateString('fr-FR')}</span>
+                            </div>
+                            <div class="review-stars">${generateStars(review.rating)}</div>
+                            <p class="review-comment">${review.comment}</p>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        async function submitReview() {
+            if (selectedRating === 0) {
+                alert('⚠️ Veuillez sélectionner une note');
+                return;
+            }
+
+            const comment = document.getElementById('reviewComment').value.trim();
+            if (!comment) {
+                alert('⚠️ Veuillez écrire un commentaire');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/reviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerId: customer.id,
+                        itemId: currentItemId,
+                        itemType: currentItemType,
+                        rating: selectedRating,
+                        comment: comment
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast('✅ Merci pour votre avis ! Il sera visible après modération.');
+                    selectedRating = 0;
+                    updateStarsInput(0);
+                    document.getElementById('reviewComment').value = '';
+                    loadItemReviews(currentItemId, currentItemType);
+                    loadProducts();
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('❌ Erreur lors de l\'envoi');
+            }
+        }
+
+        loadProducts();
+        updateCartCount();
+    </script>
+</body>
+</html>

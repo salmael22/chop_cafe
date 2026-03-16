@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Shop - Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --coffee-dark: #2c1810;
+            --coffee-medium: #5c3d2e;
+            --coffee-light: #8b6f47;
+            --cream: #f4e8d8;
+            --latte: #d4a574;
+            --espresso: #3e2723;
+            --cappuccino: #6d4c41;
+            --white-foam: #faf6f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--coffee-medium) 0%, var(--espresso) 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--coffee-dark), var(--espresso)) !important;
+            border-bottom: 3px solid var(--latte);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: var(--cream) !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--latte) !important;
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--cream) !important;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            margin: 0 0.2rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(212, 165, 116, 0.2);
+            color: var(--latte) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background-color: var(--latte) !important;
+            color: var(--coffee-dark) !important;
+            font-weight: 600;
+        }
+
+        .text-white {
+            color: var(--white-foam) !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card {
+            transition: all 0.3s ease;
+            border: none !important;
+            background: var(--white-foam) !important;
+            box-shadow: 0 8px 24px rgba(44, 24, 16, 0.15);
+            border-radius: 16px !important;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(44, 24, 16, 0.25) !important;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--coffee-light), var(--cappuccino)) !important;
+            color: var(--white-foam) !important;
+            font-weight: 600;
+            padding: 1.2rem 1.5rem;
+            border: none !important;
+        }
+
+        .card .bg-primary {
+            background: linear-gradient(135deg, var(--coffee-light), var(--latte)) !important;
+        }
+
+        .card .bg-success {
+            background: linear-gradient(135deg, #6d8b47, #8fad5f) !important;
+        }
+
+        .card .bg-warning {
+            background: linear-gradient(135deg, var(--latte), #d4a574) !important;
+        }
+
+        .card .text-primary {
+            color: var(--coffee-medium) !important;
+        }
+
+        .card .text-success {
+            color: #6d8b47 !important;
+        }
+
+        .card .text-warning {
+            color: var(--cappuccino) !important;
+        }
+
+        .table-light {
+            background-color: var(--cream) !important;
+            color: var(--coffee-dark) !important;
+        }
+
+        .table-hover tbody tr {
+            transition: all 0.2s ease;
+            color: var(--coffee-dark);
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(212, 165, 116, 0.15) !important;
+            cursor: pointer;
+        }
+
+        .badge {
+            padding: 0.5em 1em;
+            font-weight: 500;
+            border-radius: 20px;
+        }
+
+        .badge.bg-primary {
+            background: linear-gradient(135deg, var(--coffee-light), var(--latte)) !important;
+        }
+
+        .badge.bg-success {
+            background: linear-gradient(135deg, #6d8b47, #8fad5f) !important;
+        }
+
+        .badge.bg-info {
+            background: linear-gradient(135deg, #4a7c8f, #5a9cb0) !important;
+        }
+
+        .badge.bg-warning {
+            background: linear-gradient(135deg, var(--latte), #e6b887) !important;
+            color: var(--coffee-dark) !important;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lead {
+            color: var(--cream) !important;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: linear-gradient(to bottom, var(--espresso), var(--coffee-dark));
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-coffee text-warning"></i> Café Shop Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">
+                            <i class="fas fa-box"></i> Produits
+                        </a>
+                        <li class="nav-item">
+    <a class="nav-link" href="combos.html">
+        <i class="fas fa-gift"></i> Combos
+    </a>
+</li>
+ <li class="nav-item"><a class="nav-link" href="reviews-admin.html"><i class="fas fa-star"></i> Avis</a></li>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="customers.html">
+                            <i class="fas fa-users"></i> Clients
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">
+                            <i class="fas fa-shopping-cart"></i> Commandes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="text-white mb-4">
+            <h1 class="display-4 fw-bold"><i class="fas fa-chart-line"></i> Tableau de Bord</h1>
+            <p class="lead">Vue d'ensemble de votre activité</p>
+        </div>
+
+        <!-- Alert si pas de données -->
+        <div id="noDataAlert" class="alert alert-warning d-none mb-4">
+            <i class="fas fa-info-circle"></i> 
+            <strong>Aucune commande trouvée.</strong> 
+            Créez des commandes pour voir les statistiques.
+            <a href="orders.html" class="alert-link">Créer une commande</a>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card bg-white shadow-lg border-0 rounded-3 hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-shopping-bag fa-2x"></i>
+                        </div>
+                        <h3 class="text-primary fw-bold mb-2" id="totalOrders">0</h3>
+                        <p class="text-muted mb-0">Total Commandes</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card bg-white shadow-lg border-0 rounded-3 hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-dollar-sign fa-2x"></i>
+                        </div>
+                        <h3 class="text-success fw-bold mb-2" id="totalRevenue">0 DH</h3>
+                        <p class="text-muted mb-0">Revenu Total</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card bg-white shadow-lg border-0 rounded-3 hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fas fa-chart-bar fa-2x"></i>
+                        </div>
+                        <h3 class="text-warning fw-bold mb-2" id="avgOrderValue">0 DH</h3>
+                        <p class="text-muted mb-0">Valeur Moyenne</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-3 mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-star"></i> Produits Les Plus Vendus</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produit</th>
+                                <th>Catégorie</th>
+                                <th>Quantité Vendue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topProductsBody">
+                            <tr><td colspan="3" class="text-center">Chargement...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-clock"></i> Commandes Récentes</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Client</th>
+                                <th>Total</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody">
+                            <tr><td colspan="4" class="text-center">Chargement...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        
+        async function loadDashboard() {
+            try {
+                // Charger les statistiques
+                const statsRes = await fetch(`${API_URL}/stats`);
+                const statsData = await statsRes.json();
+                
+                console.log('Stats reçues:', statsData); // Debug
+                
+                if (statsData.success) {
+                    const stats = statsData.stats;
+                    
+                    // Afficher les statistiques avec gestion des valeurs null/undefined
+                    document.getElementById('totalOrders').textContent = stats.totalOrders || 0;
+                    document.getElementById('totalRevenue').textContent = 
+                        (stats.totalRevenue || 0).toFixed(2) + ' DH';
+                    document.getElementById('avgOrderValue').textContent = 
+                        (stats.avgOrderValue || 0).toFixed(2) + ' DH';
+                    
+                    // Afficher l'alerte si pas de commandes
+                    if (stats.totalOrders === 0) {
+                        document.getElementById('noDataAlert').classList.remove('d-none');
+                    }
+                    
+                    // Produits les plus vendus
+                    const tbody = document.getElementById('topProductsBody');
+                    tbody.innerHTML = '';
+                    
+                    if (stats.topProducts && stats.topProducts.length > 0) {
+                        stats.topProducts.forEach(product => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td><strong>${product.name}</strong></td>
+                                <td><span class="badge bg-primary">${product.category}</span></td>
+                                <td><span class="badge bg-success">${product.totalSold}</span></td>
+                            `;
+                            tbody.appendChild(tr);
+                        });
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Aucun produit vendu</td></tr>';
+                    }
+                }
+                
+                // Charger les commandes récentes
+                const ordersRes = await fetch(`${API_URL}/orders`);
+                const ordersData = await ordersRes.json();
+                
+                console.log('Commandes reçues:', ordersData); // Debug
+                
+                if (ordersData.success) {
+                    const tbody = document.getElementById('recentOrdersBody');
+                    tbody.innerHTML = '';
+                    
+                    if (ordersData.orders && ordersData.orders.length > 0) {
+                        ordersData.orders.slice(0, 5).forEach(order => {
+                            const tr = document.createElement('tr');
+                            const date = new Date(order.date);
+                            const statusClass = order.status === 'livrée' ? 'success' : 
+                                              order.status === 'en préparation' ? 'info' : 'warning';
+                            tr.innerHTML = `
+                                <td>${date.toLocaleDateString('fr-FR')} ${date.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}</td>
+                                <td>${order.customerName}</td>
+                                <td><strong>${(order.total || 0).toFixed(2)} DH</strong></td>
+                                <td><span class="badge bg-${statusClass}">${order.status}</span></td>
+                            `;
+                            tbody.appendChild(tr);
+                        });
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Aucune commande récente</td></tr>';
+                    }
+                }
+            } catch (error) {
+                console.error('Erreur lors du chargement:', error);
+                document.getElementById('totalOrders').textContent = 'Erreur';
+                document.getElementById('totalRevenue').textContent = 'Erreur';
+                document.getElementById('avgOrderValue').textContent = 'Erreur';
+            }
+        }
+        
+        // Charger au démarrage
+        loadDashboard();
+        
+        // Recharger toutes les 30 secondes
+        setInterval(loadDashboard, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Commandes - Café Shop</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gradient-to-br from-purple-600 to-blue-600 min-h-screen">
+    
+    <!-- MENU NAVIGATION COMPLET -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-coffee text-warning"></i> Café Shop Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">
+                            <i class="fas fa-box"></i> Produits
+                        </a>
+                    </li>
+                       <li class="nav-item">
+    <a class="nav-link" href="combos.html">
+        <i class="fas fa-gift"></i> Combos
+    </a> <li class="nav-item"><a class="nav-link" href="reviews-admin.html"><i class="fas fa-star"></i> Avis</a></li>
+</li>
+                 
+                    <li class="nav-item">
+                        <a class="nav-link" href="customers.html">
+                            <i class="fas fa-users"></i> Clients
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="orders.html">
+                            <i class="fas fa-shopping-cart"></i> Commandes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="text-white">
+                <h1 class="display-4 fw-bold"><i class="fas fa-shopping-cart"></i> Commandes</h1>
+                <p class="lead">Gérez toutes vos commandes et paiements</p>
+            </div>
+            <button class="btn btn-warning btn-lg shadow" data-bs-toggle="modal" data-bs-target="#orderModal" onclick="resetForm()">
+                <i class="fas fa-plus"></i> Nouvelle commande
+            </button>
+        </div>
+
+        <!-- Card Info -->
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="fas fa-info-circle"></i> 
+            <strong>Astuce:</strong> Après la création d'une commande, vous pouvez procéder directement au paiement et imprimer le ticket.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Table des commandes -->
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th><i class="fas fa-calendar"></i> Date</th>
+                                <th><i class="fas fa-user"></i> Client</th>
+                                <th><i class="fas fa-dollar-sign"></i> Total</th>
+                                <th><i class="fas fa-info-circle"></i> Statut</th>
+                                <th><i class="fas fa-edit"></i> Modifier</th>
+                                <th><i class="fas fa-cog"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody">
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Chargement...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Légende des statuts -->
+        <div class="card mt-3 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title"><i class="fas fa-info-circle"></i> Légende des statuts</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-warning">⏳ En attente</span>
+                    <span class="badge bg-info">👨‍🍳 En préparation</span>
+                    <span class="badge bg-primary">✅ Prêt</span>
+                    <span class="badge bg-success">💳 Payé</span>
+                    <span class="badge bg-secondary">📦 Livrée</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Commande -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-shopping-cart"></i> Nouvelle commande
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Client *</label>
+                            <select class="form-select" id="orderCustomer" required>
+                                <option value="">Sélectionner un client...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Produits *</label>
+                            <div id="productsContainer"></div>
+                            <button type="button" class="btn btn-sm btn-secondary mt-2" onclick="addProductLine()">
+                                <i class="fas fa-plus"></i> Ajouter un produit
+                            </button>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Statut *</label>
+                            <select class="form-select" id="orderStatus" required>
+                                <option value="en attente">⏳ En attente</option>
+                                <option value="en préparation">👨‍🍳 En préparation</option>
+                                <option value="prêt">✅ Prêt</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-info text-white" onclick="saveOrder()">
+                        <i class="fas fa-save"></i> Créer la commande
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+/* ========================================
+   THÈME CAFÉ SHOP - Style Chaleureux
+   ======================================== */
+
+:root {
+    --coffee-dark: #2c1810;
+    --coffee-medium: #5c3d2e;
+    --coffee-light: #8b6f47;
+    --cream: #f4e8d8;
+    --latte: #d4a574;
+    --espresso: #3e2723;
+    --cappuccino: #6d4c41;
+    --white-foam: #faf6f1;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--coffee-medium) 0%, var(--espresso) 100%) !important;
+    min-height: 100vh;
+}
+
+/* ========================================
+   NAVBAR - Style Café
+   ======================================== */
+.navbar {
+    background: linear-gradient(to right, var(--coffee-dark), var(--espresso)) !important;
+    border-bottom: 3px solid var(--latte);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.6rem;
+    color: var(--cream) !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--latte) !important;
+    transform: scale(1.05);
+}
+
+.navbar-brand i {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--cream) !important;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    margin: 0 0.2rem;
+}
+
+.nav-link:hover {
+    background-color: rgba(212, 165, 116, 0.2);
+    color: var(--latte) !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background-color: var(--latte) !important;
+    color: var(--coffee-dark) !important;
+    font-weight: 600;
+}
+
+/* ========================================
+   TITRES ET TEXTES
+   ======================================== */
+.text-white {
+    color: var(--white-foam) !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.display-4 {
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.lead {
+    color: var(--cream) !important;
+}
+
+/* ========================================
+   CARDS - Style Café Élégant
+   ======================================== */
+.card {
+    transition: all 0.3s ease;
+    border: none !important;
+    background: var(--white-foam) !important;
+    box-shadow: 0 8px 24px rgba(44, 24, 16, 0.15);
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+.hover-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(44, 24, 16, 0.25) !important;
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--coffee-light), var(--cappuccino)) !important;
+    color: var(--white-foam) !important;
+    font-weight: 600;
+    padding: 1.2rem 1.5rem;
+    border: none !important;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Stats Cards */
+.card .bg-primary {
+    background: linear-gradient(135deg, var(--coffee-light), var(--latte)) !important;
+}
+
+.card .bg-success {
+    background: linear-gradient(135deg, #6d8b47, #8fad5f) !important;
+}
+
+.card .bg-warning {
+    background: linear-gradient(135deg, var(--latte), #d4a574) !important;
+}
+
+.card .text-primary {
+    color: var(--coffee-medium) !important;
+}
+
+.card .text-success {
+    color: #6d8b47 !important;
+}
+
+.card .text-warning {
+    color: var(--cappuccino) !important;
+}
+
+/* ========================================
+   PRODUITS - Petite Taille Optimisée
+   ======================================== */
+.product-card {
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.card-img-top {
+    height: 160px !important;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.product-card .card-body {
+    padding: 1rem;
+}
+
+.product-card .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--coffee-dark);
+    margin-bottom: 0.5rem;
+}
+
+.product-card .card-text {
+    font-size: 0.875rem;
+    color: var(--coffee-medium);
+}
+
+/* ========================================
+   BUTTONS - Style Café
+   ======================================== */
+.btn {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--coffee-light), var(--cappuccino)) !important;
+    color: var(--white-foam) !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #6d8b47, #8fad5f) !important;
+    color: var(--white-foam) !important;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--latte), #e6b887) !important;
+    color: var(--coffee-dark) !important;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #4a7c8f, #5a9cb0) !important;
+    color: var(--white-foam) !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #a84642, #c45850) !important;
+    color: var(--white-foam) !important;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #7d8690) !important;
+    color: var(--white-foam) !important;
+}
+
+/* ========================================
+   TABLE - Style Café
+   ======================================== */
+.table {
+    animation: fadeIn 0.5s ease;
+}
+
+.table-light {
+    background-color: var(--cream) !important;
+    color: var(--coffee-dark) !important;
+}
+
+.table-hover tbody tr {
+    transition: all 0.2s ease;
+    color: var(--coffee-dark);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(212, 165, 116, 0.15) !important;
+    cursor: pointer;
+    transform: scale(1.01);
+}
+
+.table th {
+    font-weight: 600;
+    color: var(--coffee-dark);
+}
+
+/* ========================================
+   BADGES - Style Café
+   ======================================== */
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--coffee-light), var(--latte)) !important;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, #6d8b47, #8fad5f) !important;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, var(--latte), #e6b887) !important;
+    color: var(--coffee-dark) !important;
+}
+
+.badge.bg-info {
+    background: linear-gradient(135deg, #4a7c8f, #5a9cb0) !important;
+}
+
+/* ========================================
+   MODAL - Style Café
+   ======================================== */
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(44, 24, 16, 0.3);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--coffee-medium), var(--cappuccino)) !important;
+    color: var(--white-foam) !important;
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+    background-color: var(--white-foam);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--cream);
+    padding: 1.5rem;
+    background-color: var(--white-foam);
+}
+
+/* ========================================
+   FORMS - Style Café
+   ======================================== */
+.form-label {
+    color: var(--coffee-dark);
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid var(--cream);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--white-foam);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--latte) !important;
+    box-shadow: 0 0 0 0.25rem rgba(212, 165, 116, 0.25) !important;
+    background-color: white;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card,
+.table {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========================================
+   PREVIEW DES IMAGES
+   ======================================== */
+#imagePreview {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+#imagePreview img {
+    max-width: 180px !important;
+    max-height: 180px !important;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid var(--cream);
+    box-shadow: 0 4px 12px rgba(44, 24, 16, 0.15);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .product-card {
+        max-width: 100%;
+    }
+    
+    .card-img-top {
+        height: 140px !important;
+    }
+}
+
+/* ========================================
+   SCROLLBAR - Style Café
+   ======================================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, var(--coffee-light), var(--cappuccino));
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, var(--cappuccino), var(--coffee-dark));
+}
+
+/* ========================================
+   SPINNER - Style Café
+   ======================================== */
+.spinner-border {
+    border-color: var(--latte);
+    border-right-color: transparent;
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+.container {
+    animation: slideIn 0.6s ease;
+}
+
+/* ========================================
+   ICÔNES
+   ======================================== */
+.fa-coffee, .fa-mug-hot {
+    color: var(--latte);
+}
+
+/* ========================================
+   EFFETS SPÉCIAUX CAFÉ
+   ======================================== */
+.coffee-steam {
+    position: relative;
+}
+
+.coffee-steam::before {
+    content: '☕';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: steam 3s infinite;
+}
+
+@keyframes steam {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.1;
+    }
+    50% {
+        transform: translateY(-20px) scale(1.2);
+        opacity: 0.05;
+    }
+    100% {
+        transform: translateY(-40px) scale(1.4);
+        opacity: 0;
+    }
+    
+}

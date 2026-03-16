@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ Mes Commandes - Premium Café</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --coffee-dark: #973fa9;
+            --coffee-medium: #4b3832;
+            --coffee-light: #c0a080;
+            --accent: #f7f3f0;
+            --bg-cream: #fdfaf5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--coffee-dark);
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- Navbar Luxe --- */
+        .navbar {
+           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand { font-size: 1.6rem; font-weight: 700; color: var(--accent) !important; }
+        .nav-link { 
+            color: #fff !important; 
+            margin: 0 10px;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+        .nav-link:hover { opacity: 1; color: var(--accent) !important; transform: translateY(-2px); }
+
+        /* --- Container & Cards --- */
+        .orders-container { max-width: 900px; margin: 3rem auto; padding: 0 20px; }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 10px auto;
+        }
+
+        .order-card {
+            background: white;
+            border: none;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(44, 24, 16, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(192, 160, 128, 0.1);
+        }
+
+        .order-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(44, 24, 16, 0.12);
+        }
+
+        .order-header {
+            background: rgba(192, 160, 128, 0.05);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed var(--coffee-light);
+        }
+
+        .order-id { font-weight: 600; color: var(--coffee-medium); letter-spacing: 1px; }
+
+        /* --- Status Badges --- */
+        .status-badge {
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .status-pending { background: #fff4e5; color: #d4a373; }
+        .status-preparing { background: #eef2ff; color: #4f46e5; }
+        .status-ready { background: #ecfdf5; color: #10b981; }
+        .status-paid { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+        .order-body { padding: 1.5rem; }
+        
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--coffee-dark);
+        }
+
+        /* --- Boutons --- */
+        .btn-premium {
+            background: var(--coffee-dark);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-premium:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 5px 15px rgba(144, 85, 196, 0.4);
+        }
+
+        /* --- Modal --- */
+        .modal-content {
+            border-radius: 30px;
+            border: none;
+            overflow: hidden;
+        }
+        .modal-header {
+            background: var(--coffee-dark);
+            color: white;
+            padding: 1.5rem;
+        }
+        .btn-close { filter: invert(1); }
+
+        /* --- Empty State --- */
+        .empty-orders {
+            text-align: center;
+            padding: 5rem;
+            background: white;
+            border-radius: 30px;
+        }
+        .empty-orders i { font-size: 4rem; color: var(--coffee-light); margin-bottom: 1.5rem; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-coffee"></i>Café Shop
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                     <li class="nav-item"><a class="nav-link" href="client-dashboard.html"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html"><i class="fas fa-shopping-bag"></i> Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="combos-client.html"><i class="fas fa-gift"></i> Combos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="my-orders.html"><i class="fas fa-receipt"></i> Commandes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="my-profile.html"><i class="fas fa-user"></i> Profil</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="orders-container">
+        <div class="page-title">
+            <h1>Historique de vos plaisirs</h1>
+            <p class="text-muted">Retrouvez toutes vos dégustations passées et en cours.</p>
+        </div>
+        
+        <div id="ordersContent">
+            </div>
+    </div>
+
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de la dégustation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const customer = JSON.parse(localStorage.getItem('customer'));
+        let orderModal;
+
+        async function loadOrders() {
+            const container = document.getElementById('ordersContent');
+            try {
+                const response = await fetch(`${API_URL}/customers/${customer.id}/orders`);
+                const data = await response.json();
+
+                if (!data.success || data.orders.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-orders shadow-sm">
+                            <i class="fas fa-coffee"></i>
+                            <h3>Votre tasse est vide...</h3>
+                            <p class="mb-4">Il est temps de commander votre premier café d'exception.</p>
+                            <a href="shop.html" class="btn btn-premium">Explorer la carte</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = data.orders.map(order => {
+                    const date = new Date(order.date);
+                    const statusConfig = {
+                        'payé': { class: 'paid', icon: 'fa-check-circle', text: 'Payé' },
+                        'prêt': { class: 'ready', icon: 'fa-mug-hot', text: 'Prêt à servir' },
+                        'en préparation': { class: 'preparing', icon: 'fa-fire-burner', text: 'En préparation' },
+                        'en attente': { class: 'pending', icon: 'fa-clock', text: 'En attente' }
+                    };
+                    const status = statusConfig[order.status] || statusConfig['en attente'];
+
+                    return `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div>
+                                    <span class="order-id">COMMANDE #${order.id.substring(0, 8)}</span>
+                                    <div class="text-muted small">
+                                        ${date.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}
+                                    </div>
+                                </div>
+                                <span class="status-badge status-${status.class}">
+                                    <i class="fas ${status.icon} me-1"></i> ${status.text}
+                                </span>
+                            </div>
+                            <div class="order-body">
+                                <div class="total-section">
+                                    <div>
+                                        <span class="text-muted small d-block">Montant total</span>
+                                        <span class="total-amount">${order.total.toFixed(2)} <small>DH</small></span>
+                                    </div>
+                                    <button class="btn btn-premium" onclick="viewOrderDetails('${order.id}')">
+                                        Détails
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                container.innerHTML = `<div class="alert alert-danger rounded-4">Impossible de charger vos commandes.</div>`;
+            }
+        }
+
+        async function viewOrderDetails(orderId) {
+            try {
+                const response = await fetch(`${API_URL}/customers/${customer.id}/orders/${orderId}`);
+                const data = await response.json();
+                if (data.success) {
+                    const order = data.order;
+                    document.getElementById('modalBody').innerHTML = `
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Status</span>
+                                <span class="badge bg-dark">${order.status}</span>
+                            </div>
+                            <hr>
+                            <h6 class="fw-bold mb-3">Articles</h6>
+                            ${order.items.map(item => `
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>${item.quantity}x ${item.name}</span>
+                                    <span class="fw-semibold">${(item.price * item.quantity).toFixed(2)} DH</span>
+                                </div>
+                            `).join('')}
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 mb-0">Total</span>
+                                <span class="h4 mb-0 text-success fw-bold">${order.total.toFixed(2)} DH</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-danger w-100 border-0" onclick="deleteOrder('${order.id}')">
+                            <i class="fas fa-trash me-2"></i>Annuler la commande
+                        </button>
+                    `;
+                    orderModal.show();
+                }
+            } catch (e) { alert("Erreur de chargement"); }
+        }
+
+        // ... (Garder la fonction deleteOrder identique à ton code original) ...
+
+        document.addEventListener('DOMContentLoaded', () => {
+            orderModal = new bootstrap.Modal(document.getElementById('orderModal'));
+            loadOrders();
+        });
+    </script>
+</body>
+</html>

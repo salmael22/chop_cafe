@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Gestion des Combos - Café Shop Admin</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --coffee-dark: #2c1810;
+            --coffee-medium: #5c3d2e;
+            --coffee-light: #8b6f47;
+            --cream: #f4e8d8;
+            --latte: #d4a574;
+            --espresso: #3e2723;
+            --white-foam: #faf6f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--coffee-medium) 0%, var(--espresso) 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--coffee-dark), var(--espresso)) !important;
+            border-bottom: 3px solid var(--latte);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: var(--cream) !important;
+        }
+
+        .nav-link {
+            color: var(--cream) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            margin: 0 0.2rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(212, 165, 116, 0.2);
+            color: var(--latte) !important;
+        }
+
+        .nav-link.active {
+            background-color: var(--latte) !important;
+            color: var(--coffee-dark) !important;
+        }
+
+        .text-white {
+            color: var(--white-foam) !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .combo-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .combo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .combo-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .combo-icon {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4757;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 10px rgba(255, 71, 87, 0.3);
+        }
+
+        .combo-body {
+            padding: 1.5rem;
+        }
+
+        .combo-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--latte);
+            color: var(--coffee-dark);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .combo-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .combo-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .combo-products {
+            background: #f8f9fa;
+            padding: 0.75rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .combo-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2ecc71;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: #4a7c8f;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #a84642;
+            color: white;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--latte), #e6b887);
+            color: var(--coffee-dark);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+        }
+
+        .product-checkbox {
+            margin-bottom: 0.5rem;
+        }
+
+        .product-checkbox label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-checkbox input:checked + label {
+            background: #0a0703;
+            border-color: var(--latte);
+        }
+
+        .filter-card {
+            background: var(--white-foam);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid #667eea;
+            color: #667eea;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-primary:hover,
+        .btn-outline-primary.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-coffee text-warning"></i> Café Shop Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">
+                            <i class="fas fa-box"></i> Produits
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="combos.html">
+                            <i class="fas fa-gift"></i> Combos
+                        </a>
+                    </li> <li class="nav-item"><a class="nav-link" href="reviews-admin.html"><i class="fas fa-star"></i> Avis</a></li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="customers.html">
+                            <i class="fas fa-users"></i> Clients
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">
+                            <i class="fas fa-shopping-cart"></i> Commandes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="text-white">
+                <h1 class="display-5 fw-bold"><i class="fas fa-gift"></i> Combos & Menus</h1>
+                <p class="mb-0">Créez des offres attractives pour vos clients</p>
+            </div>
+            <button class="btn btn-add shadow" data-bs-toggle="modal" data-bs-target="#comboModal" onclick="resetForm()">
+                <i class="fas fa-plus"></i> Nouveau Combo
+            </button>
+        </div>
+
+        <!-- Barre de filtrage -->
+        <div class="filter-card mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <label class="form-label fw-bold mb-2">Filtrer par catégorie:</label>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-sm btn-outline-primary active" onclick="filterCategory('all')">Tous</button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="filterCategory('Petit-Déjeuner')">🌅 Petit-Déjeuner</button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="filterCategory('Déjeuner')">🍽️ Déjeuner</button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="filterCategory('Café+Pâtisserie')">☕ Café+Pâtisserie</button>
+                        <button class="btn btn-sm btn-outline-primary" onclick="filterCategory('Formule')">🎯 Formules</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="combosGrid">
+            <div class="col-12 text-center text-white">
+                <div class="spinner-border" role="status"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Combo -->
+    <div class="modal fade" id="comboModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fas fa-gift"></i> Nouveau Combo
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="comboForm">
+                        <input type="hidden" id="comboId">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nom du combo *</label>
+                            <input type="text" class="form-control" id="comboName" required placeholder="Ex: Menu Petit-Déjeuner">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea class="form-control" id="comboDescription" rows="2" placeholder="Décrivez le combo..."></textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Catégorie *</label>
+                                <select class="form-select" id="comboCategory" required>
+                                    <option value="">Sélectionner...</option>
+                                    <option value="Petit-Déjeuner">🌅 Petit-Déjeuner</option>
+                                    <option value="Déjeuner">🍽️ Déjeuner</option>
+                                    <option value="Café+Pâtisserie">☕ Café+Pâtisserie</option>
+                                    <option value="Formule">🎯 Formule Spéciale</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Prix combo (DH) *</label>
+                                <input type="number" class="form-control" id="comboPrice" step="0.01" required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">Réduction (%) *</label>
+                                <input type="number" class="form-control" id="comboDiscount" required placeholder="10, 15, 20...">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Produits inclus *</label>
+                            <div id="productsCheckboxes" style="max-height: 200px; overflow-y: auto; border: 1px solid #e0e0e0; padding: 1rem; border-radius: 8px;">
+                                Chargement...
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Image du combo</label>
+                            <input type="file" class="form-control" id="comboImage" accept="image/*">
+                            <div id="imagePreview" class="mt-2 text-center"></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-warning" onclick="saveCombo()">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let allCombos = [];
+        let allProducts = [];
+        let comboModal;
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            comboModal = new bootstrap.Modal(document.getElementById('comboModal'));
+            loadProducts();
+            loadCombos();
+        });
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                const data = await response.json();
+                if (data.success) {
+                    allProducts = data.products;
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        async function loadCombos() {
+            try {
+                const response = await fetch(`${API_URL}/combos`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    allCombos = data.combos;
+                    displayCombos(allCombos);
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        function displayCombos(combos) {
+            const grid = document.getElementById('combosGrid');
+            
+            if (combos.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center text-white"><i class="fas fa-gift fa-3x mb-3"></i><p>Aucun combo trouvé</p></div>';
+                return;
+            }
+
+            grid.innerHTML = combos.map(combo => {
+                const icon = combo.category === 'Petit-Déjeuner' ? '🌅' : 
+                             combo.category === 'Déjeuner' ? '🍽️' : 
+                             combo.category === 'Café+Pâtisserie' ? '☕' : '🎯';
+                const imageUrl = combo.imageUrl ? `http://localhost:5000${combo.imageUrl}` : null;
+                
+                return `
+                    <div class="col-md-4 col-lg-3">
+                        <div class="combo-card">
+                            <div style="position: relative;">
+                                <span class="discount-badge">-${combo.discount}%</span>
+                                ${imageUrl ? 
+                                    `<img src="${imageUrl}" alt="${combo.name}" class="combo-image">` :
+                                    `<div class="combo-icon">${icon}</div>`
+                                }
+                            </div>
+                            <div class="combo-body">
+                                <span class="combo-category">${combo.category}</span>
+                                <h3 class="combo-name">${combo.name}</h3>
+                                ${combo.description ? `<p class="combo-description">${combo.description}</p>` : ''}
+                                
+                                <div class="combo-products">
+                                    <strong>Inclus:</strong><br>
+                                    ${combo.products.map(p => `• ${p.name}`).join('<br>')}
+                                </div>
+                                
+                                <div class="price-section">
+                                    <span class="original-price">${combo.originalPrice.toFixed(2)} DH</span>
+                                    <span class="combo-price">${combo.price} DH</span>
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    <button class="btn-action btn-edit flex-fill" onclick="editCombo('${combo.id}')">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteCombo('${combo.id}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            // Mettre à jour les boutons actifs
+            document.querySelectorAll('.btn-outline-primary').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filtrer et afficher
+            if (category === 'all') {
+                displayCombos(allCombos);
+            } else {
+                const filtered = allCombos.filter(c => c.category === category);
+                displayCombos(filtered);
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-gift"></i> Nouveau Combo';
+            document.getElementById('comboForm').reset();
+            document.getElementById('comboId').value = '';
+            document.getElementById('imagePreview').innerHTML = '';
+            loadProductsCheckboxes();
+        }
+
+        function loadProductsCheckboxes(selectedIds = []) {
+            const container = document.getElementById('productsCheckboxes');
+            container.innerHTML = allProducts.map(product => `
+                <div class="product-checkbox">
+                    <input type="checkbox" id="product_${product.id}" value="${product.id}" 
+                           ${selectedIds.includes(product.id) ? 'checked' : ''}>
+                    <label for="product_${product.id}">
+                        ${product.name} - ${product.price} DH
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        async function editCombo(id) {
+            try {
+                const response = await fetch(`${API_URL}/combos/${id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const combo = data.combo;
+                    document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> Modifier un Combo';
+                    document.getElementById('comboId').value = combo.id;
+                    document.getElementById('comboName').value = combo.name;
+                    document.getElementById('comboDescription').value = combo.description || '';
+                    document.getElementById('comboCategory').value = combo.category;
+                    document.getElementById('comboPrice').value = combo.price;
+                    document.getElementById('comboDiscount').value = combo.discount;
+                    
+                    const selectedIds = combo.products.map(p => p.id);
+                    loadProductsCheckboxes(selectedIds);
+                    
+                    if (combo.imageUrl) {
+                        document.getElementById('imagePreview').innerHTML = `
+                            <img src="http://localhost:5000${combo.imageUrl}" style="max-width: 150px; border-radius: 8px;">
+                        `;
+                    }
+                    
+                    comboModal.show();
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('❌ Erreur lors du chargement');
+            }
+        }
+
+        async function deleteCombo(id) {
+            if (!confirm('Supprimer ce combo ?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/combos/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✅ Combo supprimé');
+                    loadCombos();
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('❌ Erreur');
+            }
+        }
+
+        async function saveCombo() {
+            const id = document.getElementById('comboId').value;
+            const imageFile = document.getElementById('comboImage').files[0];
+            
+            const selectedProducts = Array.from(document.querySelectorAll('#productsCheckboxes input:checked'))
+                .map(cb => cb.value);
+            
+            if (selectedProducts.length === 0) {
+                alert('⚠️ Sélectionnez au moins un produit');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('name', document.getElementById('comboName').value);
+            formData.append('description', document.getElementById('comboDescription').value);
+            formData.append('category', document.getElementById('comboCategory').value);
+            formData.append('price', document.getElementById('comboPrice').value);
+            formData.append('discount', document.getElementById('comboDiscount').value);
+            formData.append('productIds', JSON.stringify(selectedProducts));
+            
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+            
+            try {
+                const url = id ? `${API_URL}/combos/${id}` : `${API_URL}/combos`;
+                const method = id ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(id ? '✅ Combo modifié' : '✅ Combo créé');
+                    comboModal.hide();
+                    loadCombos();
+                } else {
+                    alert('❌ Erreur: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('❌ Erreur');
+            }
+        }
+    </script>
+</body>
+</html>

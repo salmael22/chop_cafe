@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Clients - Café Shop</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        :root {
+            --coffee-dark: #2c1810;
+            --coffee-medium: #5c3d2e;
+            --coffee-light: #8b6f47;
+            --cream: #f4e8d8;
+            --latte: #d4a574;
+            --espresso: #3e2723;
+            --cappuccino: #6d4c41;
+            --white-foam: #faf6f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--coffee-medium) 0%, var(--espresso) 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(to right, var(--coffee-dark), var(--espresso)) !important;
+            border-bottom: 3px solid var(--latte);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: var(--cream) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--cream) !important;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            margin: 0 0.2rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(212, 165, 116, 0.2);
+            color: var(--latte) !important;
+        }
+
+        .nav-link.active {
+            background-color: var(--latte) !important;
+            color: var(--coffee-dark) !important;
+        }
+
+        .text-white {
+            color: var(--white-foam) !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card {
+            border: none !important;
+            background: var(--white-foam) !important;
+            box-shadow: 0 8px 24px rgba(44, 24, 16, 0.15);
+            border-radius: 16px !important;
+        }
+
+        .table-light {
+            background-color: var(--cream) !important;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(212, 165, 116, 0.15) !important;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--latte), #e6b887) !important;
+            border: none;
+            color: var(--coffee-dark) !important;
+            font-weight: 600;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.4);
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-coffee text-warning"></i> Café Shop Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">
+                            <i class="fas fa-box"></i> Produits
+                        </a>
+                    </li>
+                       <li class="nav-item">
+    <a class="nav-link" href="combos.html">
+        <i class="fas fa-gift"></i> Combos
+    </a>
+</li>
+                  <li class="nav-item"><a class="nav-link" href="reviews-admin.html"><i class="fas fa-star"></i> Avis</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="customers.html">
+                            <i class="fas fa-users"></i> Clients
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">
+                            <i class="fas fa-shopping-cart"></i> Commandes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="text-white">
+                <h1 class="display-4 fw-bold"><i class="fas fa-users"></i> Clients</h1>
+                <p class="lead">Gérez vos clients et leur fidélité</p>
+            </div>
+            <button class="btn btn-warning btn-lg shadow" data-bs-toggle="modal" data-bs-target="#customerModal" onclick="resetForm()">
+                <i class="fas fa-user-plus"></i> Ajouter un client
+            </button>
+        </div>
+
+        <!-- Table des clients -->
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th><i class="fas fa-user"></i> Nom</th>
+                                <th><i class="fas fa-envelope"></i> Email</th>
+                                <th><i class="fas fa-phone"></i> Téléphone</th>
+                                <th><i class="fas fa-star"></i> Points Fidélité</th>
+                                <th><i class="fas fa-cog"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersBody">
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Chargement...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Client -->
+    <div class="modal fade" id="customerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fas fa-user-plus"></i> Ajouter un client
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="customerForm">
+                        <input type="hidden" id="customerId">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nom complet *</label>
+                            <input type="text" class="form-control" id="customerName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email *</label>
+                            <input type="email" class="form-control" id="customerEmail" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Téléphone *</label>
+                            <input type="tel" class="form-control" id="customerPhone" required placeholder="06xxxxxxxx">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-success" onclick="saveCustomer()">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let customerModal;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            customerModal = new bootstrap.Modal(document.getElementById('customerModal'));
+            loadCustomers();
+        });
+
+        // Charger les clients
+        async function loadCustomers() {
+            try {
+                const response = await fetch(`${API_URL}/customers`);
+                const data = await response.json();
+
+                if (data.success) {
+                    displayCustomers(data.customers);
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                document.getElementById('customersBody').innerHTML = `
+                    <tr><td colspan="5" class="text-center text-danger">
+                        <i class="fas fa-exclamation-triangle"></i> Erreur de chargement
+                    </td></tr>
+                `;
+            }
+        }
+
+        // Afficher les clients
+        function displayCustomers(customers) {
+            const tbody = document.getElementById('customersBody');
+
+            if (customers.length === 0) {
+                tbody.innerHTML = `
+                    <tr><td colspan="5" class="text-center text-muted">
+                        <i class="fas fa-user-slash"></i> Aucun client trouvé
+                    </td></tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = customers.map(customer => {
+                const points = customer.loyaltyPoints || 0;
+                const pointsClass = points >= 100 ? 'success' : points >= 50 ? 'warning' : 'secondary';
+                return `
+                    <tr>
+                        <td><strong>${customer.name}</strong></td>
+                        <td>${customer.email}</td>
+                        <td>${customer.phone}</td>
+                        <td>
+                            <span class="badge bg-${pointsClass}">
+                                <i class="fas fa-star"></i> ${points} pts
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-2" onclick="editCustomer('${customer.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteCustomer('${customer.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Réinitialiser formulaire
+        function resetForm() {
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-plus"></i> Ajouter un client';
+            document.getElementById('customerForm').reset();
+            document.getElementById('customerId').value = '';
+        }
+
+        // Éditer client
+        async function editCustomer(id) {
+            console.log('🔄 Modifier client ID:', id);
+            try {
+                const response = await fetch(`${API_URL}/customers/${id}`);
+                const data = await response.json();
+
+                console.log('📥 Réponse serveur:', data);
+
+                if (data.success) {
+                    const customer = data.customer;
+                    document.getElementById('modalTitle').innerHTML = '<i class="fas fa-user-edit"></i> Modifier un client';
+                    document.getElementById('customerId').value = customer.id;
+                    document.getElementById('customerName').value = customer.name;
+                    document.getElementById('customerEmail').value = customer.email;
+                    document.getElementById('customerPhone').value = customer.phone;
+                    customerModal.show();
+                } else {
+                    alert('❌ ' + (data.message || 'Client non trouvé'));
+                }
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                alert('❌ Erreur lors du chargement du client');
+            }
+        }
+
+        // Supprimer client
+        async function deleteCustomer(id) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer ce client ?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/customers/${id}`, { 
+                    method: 'DELETE' 
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✅ Client supprimé avec succès');
+                    loadCustomers();
+                } else {
+                    alert('❌ ' + (data.message || 'Erreur lors de la suppression'));
+                }
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                alert('❌ Erreur lors de la suppression');
+            }
+        }
+
+        // Sauvegarder ou modifier client
+        async function saveCustomer() {
+            const id = document.getElementById('customerId').value;
+            const customerData = {
+                name: document.getElementById('customerName').value.trim(),
+                email: document.getElementById('customerEmail').value.trim(),
+                phone: document.getElementById('customerPhone').value.trim()
+            };
+
+            console.log('💾 ID:', id);
+            console.log('💾 Données:', customerData);
+
+            // Validation
+            if (!customerData.name || !customerData.email || !customerData.phone) {
+                alert('⚠️ Veuillez remplir tous les champs');
+                return;
+            }
+
+            // Validation email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(customerData.email)) {
+                alert('⚠️ Email invalide');
+                return;
+            }
+
+            try {
+                const url = id ? `${API_URL}/customers/${id}` : `${API_URL}/customers`;
+                const method = id ? 'PUT' : 'POST';
+
+                console.log('🌐 URL:', url);
+                console.log('🌐 Method:', method);
+
+                const response = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(customerData)
+                });
+
+                const data = await response.json();
+                console.log('📥 Réponse:', data);
+
+                if (data.success) {
+                    alert(id ? '✅ Client modifié avec succès' : '✅ Client ajouté avec succès');
+                    customerModal.hide();
+                    resetForm();
+                    loadCustomers();
+                } else {
+                    alert('❌ ' + (data.message || data.error || 'Erreur lors de l\'enregistrement'));
+                }
+            } catch (error) {
+                console.error('❌ Erreur:', error);
+                alert('❌ Erreur lors de l\'enregistrement');
+            }
+        }
+    </script>
+</body>
+</html>
